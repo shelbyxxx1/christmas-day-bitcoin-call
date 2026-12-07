@@ -1,4 +1,5 @@
 import os
+import sys
 from pathlib import Path
 
 
@@ -14,6 +15,13 @@ ENTRY_TEXT = (
 
 
 def main() -> None:
+    if not 1 <= len(ENTRY_TEXT) <= 800 or not ENTRY_TEXT.strip():
+        print(
+            "Invalid entry text: must be 1-800 characters and not only whitespace.",
+            file=sys.stderr,
+        )
+        raise SystemExit(1)
+
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_path = output_dir / "entry.txt"
     output_path.write_text(ENTRY_TEXT, encoding="utf-8")
